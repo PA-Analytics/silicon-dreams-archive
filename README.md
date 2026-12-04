@@ -10,6 +10,7 @@
 
 **Live Demo (WebGPU 3D):** <https://silicon-dreams.comandu.tech/> *(Vercel fallback: <https://silicon-dreams-six.vercel.app/>)*  
 **Quick Dossier (Zero-GPU / Direct Access):** <https://silicon-dreams.comandu.tech/?repo=sindresorhus/slugify> *(any public repo via `?repo=owner/name`)*  
+**Demo Film:** <https://youtu.be/nV1VrwPq7SI> · **Development Article:** [Building a World for Unfinished Software with Kiro](https://dev.to/pablo_cesar_35bbabe78ce40/building-a-world-for-unfinished-software-with-kiro-1mg9)  
 **Public Repository:** <https://github.com/PA-Analytics/silicon-dreams-archive>
 
 ![Silicon Dreams floating island with GardenOS desk, rainbow, and tower doorway](./docs/images/island-hero.png)
@@ -22,7 +23,9 @@ Silicon Dreams **never repairs repositories automatically** and **never fabricat
 
 ### Demo Video
 
-> **YouTube Demo & Thumbnail:** *In final production — link and thumbnail will be added here upon render completion.*
+[![Silicon Dreams — The Line Went Quiet | Kiroween 2026](https://img.youtube.com/vi/nV1VrwPq7SI/maxresdefault.jpg)](https://youtu.be/nV1VrwPq7SI)
+
+Watch **Silicon Dreams — The Line Went Quiet (2:40)** on YouTube: <https://youtu.be/nV1VrwPq7SI>
 
 ---
 
@@ -45,6 +48,7 @@ Silicon Dreams was built, governed, and verified using Kiro CLI, steering rules,
 - **Configured Hooks vs. Executed Hooks:**
   - *Configured in repository:* [`.kiro/hooks/gardenos-regression.json`](./.kiro/hooks/gardenos-regression.json) defines two official Kiro `v1` hooks—`PostTaskExec` (`npm test`) and `PostFileSave` (`npx tsc --noEmit` on `src/gardenos/*.ts`). Every exported Revival Pack also generates `revival-check.json` (`PostTaskExec`, **`enabled: false`** by default).
   - *Actually executed during development and release:* During release engineering, an invalid earlier `PostTaskExecution` trigger name was corrected to `PostTaskExec`. The recorded Kiro CLI 3.8.0 sessions ran in read-only mode (`--trust-tools=fs_read,grep,glob`) without triggering hooks automatically, so the **`134` passing tests** (`npm test`) and clean TypeScript/Vite build (`npm run build`) were executed and verified directly from the shell rather than claimed as automatic hook runs.
+- **Kiro Crew Film Motion Graphics & Write-Up:** Kiro Crew generated and refined After Effects ExtendScript motion graphics (`MG01`, `MG02`, `MG03`, `MG07` in isolated headless builds, including the Tratteggio SVG Non-Zero fill rule fix) and editorial compositing into the final 1080p60 film and editable master project—documented with production log evidence in [`docs/KIRO_DEVELOPMENT_EVIDENCE.md`](./docs/KIRO_DEVELOPMENT_EVIDENCE.md) and the DEV Community article [*Building a World for Unfinished Software with Kiro*](https://dev.to/pablo_cesar_35bbabe78ce40/building-a-world-for-unfinished-software-with-kiro-1mg9).
 
 ![Kiro development session Trace Loupe SHA256 verification](./docs/images/kiro-session-evidence.png)
 
