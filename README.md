@@ -7,7 +7,8 @@
 > **Recovered, not repaired.**  
 > **A place for things you almost made.**
 >
-> Kiroween 2026 · **Costume Contest**
+> Kiroween 2026 · **Costume Contest**  
+> **Live App:** <https://silicon-dreams-six.vercel.app/> · **Direct Dossier:** `https://silicon-dreams-six.vercel.app/?repo=owner/name` · **Repository:** <https://github.com/PA-Analytics/silicon-dreams-archive>
 
 Abandoned repositories rarely die because the code was bad. They die because **re-entry hurts**: months later you forget which module sits at the center, how the project was meant to start, and which unfinished `TODO` or stub stopped the work.
 
