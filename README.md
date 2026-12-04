@@ -183,14 +183,18 @@ npm run preview
 
 ---
 
-## Pre-Existing Work & Asset Disclosure
+## Pre-Existing Work & Development Timeline Disclosure
 
-For transparency during Kiroween judging, this repository distinguishes pre-existing foundations from work built for the submission:
+All Silicon Dreams application code, shaders, Blender `.glb` scenes, characters, `.kiro/` artifacts, and film motion assets shipped in this repository were developed **during the Kiroween 2026 submission window (October 30 – December 4, 2026)**—verified in historical commit records from November 10/11 (`76d0063f5f`), November 12–14 (`eee07f59f2`, `40c65a8851`), November 18–25 (`249ad15`, `e3db13d`, `d7fd401`, `0b84c63`), and December 1–4 (`sess_1d531978` through final release). See [`docs/DEVELOPMENT_TIMELINE.md`](./docs/DEVELOPMENT_TIMELINE.md) for full commit dates, milestones, and provenance audit notes.
 
-- **Pre-existing 3D Assets & Core Shader Utilities:** The `.glb` environment and character models in `public/models/` (`clouds-v1.glb`, `gardenos-v03.glb`, `night-extras-v1.glb`, `reception-v01.glb`, `silicon-dreams-v1.glb`, `characters/ArchiveSeraph.glb`, `characters/TelephoneOperator.glb`, `characters/Witness.glb`) and core WebGPU/TSL shader helpers (`src/shaders/materials.ts`, `src/shaders/noise.ts`, `src/shaders/sky.ts`) originated in earlier Silicon Dreams prototypes.
-- **Pre-existing Bundled Repository Snapshots:** The `BOUNDARY` (`Trading Lab`, `909` files) and `TRAZO` (`quest-map-prototype`, `1,406` files, `public/demos/trazo/*`) static `SNAPSHOT` fixtures in `src/gardenos/presets.ts` were extracted read-only from prior repositories strictly for offline demonstration (`Sentinel [DEMO]` is synthetic).
-- **Third-Party Open-Source Dependencies & Fonts:** `three`, `@types/three`, Google Draco (`public/draco/*`), `vite`, `typescript`, `Schibsted Grotesk`, and `Fragment Mono` (`public/fonts/`) are third-party open-source assets itemized in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
-- **Built for This Submission:** The GardenOS browser ingestion & secret-excluding scanner, JS/TS/Py/Go/Rust local import graph, Observed vs. Hypothesis epistemic model, Trace Loupe, Channel B, Claim Ticket, Closing Record, zero-GPU Direct Dossier, Kiro Revival Pack exporter with secret redaction and shell-inert hooks, `.kiro/` specs/steering/hooks/auditor, and the `134`-test suite.
+To distinguish earlier in-hackathon prototypes from genuinely pre-existing material:
+
+- **Built During Kiroween 2026 (Including Earlier In-Hackathon Prototypes):**
+  - Core WebGPU/Three.js scenes and shaders (`clouds-v1.glb`, `silicon-dreams-v1.glb`, `night-extras-v1.glb`, `src/shaders/materials.ts`, `noise.ts`, `sky.ts`) authored during the November 11–14 prototype phases, followed by character GLBs (`ArchiveSeraph.glb`, `TelephoneOperator.glb`, `Witness.glb` on November 18) and `gardenos-v03.glb` / `reception-v01.glb` on November 19.
+  - The GardenOS browser ingestion & secret-excluding scanner, JS/TS/Py/Go/Rust local import graph, Observed vs. Hypothesis epistemic model, Trace Loupe, Channel B, Claim Ticket, Closing Record, zero-GPU Direct Dossier, Kiro Revival Pack exporter with secret redaction and shell-inert hooks, `.kiro/` specs/steering/hooks/auditor, and the `134`-test suite (November 21 – December 4).
+- **Genuinely Pre-Existing Material (Reused Strictly as Sample Data or Open-Source Tooling):**
+  - **`BOUNDARY` & `TRAZO` Bundled Repository Snapshots (`src/gardenos/presets.ts`, `public/demos/trazo/*`):** Static read-only metadata snapshots extracted from two older independent projects—`Trading Lab` (`boundary`, snapshot commits `2026-07-29` to `2026-08-04`) and `quest-map-prototype` (`trazo`, August 2026 screenshot/metadata)—reused strictly as offline demonstration inputs inside GardenOS (`Sentinel [DEMO]` is synthetic).
+  - **Third-Party Open-Source Dependencies & Fonts:** `three`, `@types/three`, Google Draco (`public/draco/*`), `vite`, `typescript`, `Schibsted Grotesk`, and `Fragment Mono` (`public/fonts/`), itemized in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
 
 ---
 
