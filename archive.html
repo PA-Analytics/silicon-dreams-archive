@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SILICON DREAMS — The Archive / Character Records</title>
+    <style>
+      :root {
+        --bg: #14110d;
+        --chrome: #b8ae96;
+        --chrome-hi: #e2dac6;
+        --chrome-lo: #5c5546;
+        --chrome-dark: #37322a;
+        --title: #23303b;
+        --title-ink: #e9e2cf;
+        --ink: #1c1811;
+        --paper: #d9d0b8;
+        --muted: #5d5545;
+        --amber: #d9822b;
+        --alarm: #9b2b1c;
+        --ui: "MS Sans Serif", Tahoma, "Segoe UI", Arial, sans-serif;
+        --mono: "Lucida Console", "Courier New", monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--ui);
+        font-size: 12px;
+      }
+
+      #viewport { position: fixed; inset: 0; }
+      #viewport canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+
+      /* CRT wash over the interface only; the 3D scene has its own post pass. */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+        mix-blend-mode: multiply;
+        opacity: 0.55;
+      }
+      body.fx-off::after { display: none; }
+
+      .win {
+        position: fixed;
+        z-index: 10;
+        background: var(--chrome);
+        border: 2px solid;
+        border-color: var(--chrome-hi) var(--chrome-dark) var(--chrome-dark) var(--chrome-hi);
+        box-shadow: 1px 1px 0 #000, 0 10px 30px rgba(0, 0, 0, 0.55);
+      }
+      .win-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 4px 3px 7px;
+        background: var(--title);
+        color: var(--title-ink);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .win-body { padding: 7px; }
+
+      button {
+        appearance: none;
+        font: inherit;
+        color: var(--ink);
+        background: var(--chrome);
+        border: 2px solid;
+        border-color: var(--chrome-hi) var(--chrome-dark) var(--chrome-dark) var(--chrome-hi);
+        padding: 5px 9px;
+        min-height: 28px;
+        cursor: pointer;
+        letter-spacing: 0.03em;
+        text-align: left;
+      }
+      button:hover:not(:disabled) { background: #c7bda5; }
+      button:active:not(:disabled),
+      button.active {
+        border-color: var(--chrome-dark) var(--chrome-hi) var(--chrome-hi) var(--chrome-dark);
+        background: #9f957c;
+      }
+      button.active { font-weight: 700; }
+      button:disabled { color: #7f7765; cursor: default; }
+      button:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+
+      /* ---- system bar */
+      #sysbar {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        display: flex;
+        align-items: stretch;
+      }
+      #sysbar .win-title { flex: 1; min-width: 0; padding: 5px 9px; font-size: 12px; }
+      #sysbar h1 {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #sysbar h1 span { color: #9fb0bd; font-weight: 400; }
+      #status-line { font-family: var(--mono); font-size: 10px; color: #9fb0bd; font-weight: 400; }
+
+      /* ---- record index */
+      #index { top: 52px; left: 10px; width: 214px; }
+      #index-list { display: grid; gap: 3px; }
+      #index-list button { font-family: var(--mono); font-size: 11px; white-space: pre; }
+      .hint {
+        margin: 7px 0 0;
+        padding: 5px 6px;
+        font-family: var(--mono);
+        font-size: 10px;
+        line-height: 1.5;
+        color: var(--muted);
+        background: var(--paper);
+        border: 2px solid;
+        border-color: var(--chrome-dark) var(--chrome-hi) var(--chrome-hi) var(--chrome-dark);
+      }
+
+      /* ---- record sheet */
+      #record { top: 52px; right: 10px; width: min(340px, calc(100vw - 20px)); max-height: calc(100vh - 124px); display: flex; flex-direction: column; }
+      #record[hidden] { display: none; }
+      #record .win-title button {
+        min-height: 0;
+        padding: 0 5px;
+        line-height: 14px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .sheet {
+        margin: 7px;
+        padding: 10px 11px 12px;
+        overflow: auto;
+        background: var(--paper);
+        border: 2px solid;
+        border-color: var(--chrome-dark) var(--chrome-hi) var(--chrome-hi) var(--chrome-dark);
+        font-family: var(--mono);
+      }
+      .stamp {
+        float: right;
+        margin: 0 0 6px 8px;
+        padding: 2px 6px;
+        border: 2px solid var(--alarm);
+        color: var(--alarm);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        transform: rotate(-4deg);
+      }
+      #record-code { font-size: 10px; letter-spacing: 0.16em; color: var(--muted); }
+      #record-name { margin: 2px 0 8px; font-size: 17px; line-height: 1.15; letter-spacing: 0.04em; }
+      dl { margin: 0 0 9px; display: grid; grid-template-columns: 62px 1fr; gap: 3px 8px; font-size: 10.5px; }
+      dt { color: var(--muted); letter-spacing: 0.08em; }
+      dd { margin: 0; }
+      #record-body { border-top: 1px dashed var(--muted); padding-top: 8px; }
+      #record-body p { margin: 0 0 8px; font-size: 11.5px; line-height: 1.55; }
+      #record-body p:last-child { margin-bottom: 0; color: var(--alarm); }
+
+      /* ---- toolbar */
+      #toolbar {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 5px;
+      }
+      .group { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+      .group .label { font-size: 10px; letter-spacing: 0.1em; color: var(--muted); padding: 0 5px 0 3px; }
+      #toolbar button { text-align: center; }
+      #datestamp {
+        position: fixed;
+        z-index: 9;
+        right: 16px;
+        bottom: 58px;
+        font-family: var(--mono);
+        font-size: 17px;
+        letter-spacing: 0.14em;
+        color: rgba(240, 232, 210, 0.72);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+        user-select: none;
+        pointer-events: none;
+      }
+      body.fx-off #datestamp { display: none; }
+
+      /* ---- boot / loading */
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: #cfc6ad;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-align: center;
+        padding: 24px;
+      }
+      #loading[hidden] { display: none; }
+      #loading.error { color: #e0795f; }
+      #loading-text::after { content: "_"; animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      @media (max-width: 760px) {
+        #sysbar h1 span, #status-line { display: none; }
+        #index { top: 46px; left: 10px; right: 10px; width: auto; }
+        #index .win-title, .hint { display: none; }
+        #index .win-body { padding: 4px; }
+        #index-list { grid-template-columns: repeat(4, 1fr); }
+        #index-list button { font-size: 10px; padding: 5px 4px; white-space: normal; text-align: center; min-height: 34px; }
+        #record { top: auto; right: 10px; left: 10px; bottom: 96px; width: auto; max-height: 36vh; }
+        #record-name { font-size: 15px; }
+        #toolbar { justify-content: center; }
+        .group .label { display: none; }
+        #datestamp { display: none; }
+        body.has-record #toolbar .optional { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loading-text::after { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="viewport">
+      <header id="sysbar" class="win">
+        <div class="win-title">
+          <h1>SILICON DREAMS — THE ARCHIVE <span>/ CHARACTER RECORDS</span></h1>
+          <span id="status-line">CONNECTING…</span>
+        </div>
+      </header>
+
+      <nav id="index" class="win" aria-label="Record index">
+        <div class="win-title">RECORD INDEX</div>
+        <div class="win-body">
+          <div id="index-list"></div>
+          <p class="hint">CLICK A SUBJECT OR PRESS 1 2 3<br />DRAG: ROTATE &nbsp; WHEEL: ZOOM<br />F S R: VIEW &nbsp; ESC: LINEUP &nbsp; X: FX</p>
+        </div>
+      </nav>
+
+      <aside id="record" class="win" aria-live="polite" hidden>
+        <div class="win-title">
+          <span>CONFIDENTIAL — PERSONNEL FILE</span>
+          <button id="record-close" type="button" aria-label="Close record and return to lineup">×</button>
+        </div>
+        <div class="sheet">
+          <div class="stamp">DO NOT COPY</div>
+          <div id="record-code"></div>
+          <h2 id="record-name"></h2>
+          <dl>
+            <dt>ROLE</dt><dd id="record-role"></dd>
+            <dt>STATUS</dt><dd id="record-status"></dd>
+            <dt>FILED</dt><dd id="record-filed"></dd>
+            <dt>HEIGHT</dt><dd id="record-height"></dd>
+          </dl>
+          <div id="record-body"></div>
+        </div>
+      </aside>
+
+      <div id="datestamp">SEP 17 1997</div>
+
+      <footer id="toolbar" class="win">
+        <div id="view-bar" class="group" aria-label="Camera view">
+          <span class="label">VIEW</span>
+          <button type="button" data-view="front">FRONT</button>
+          <button type="button" data-view="side">SIDE</button>
+          <button type="button" data-view="rear">REAR</button>
+          <button id="return-lineup" type="button">◄ LINEUP</button>
+        </div>
+        <div class="group optional" aria-label="Display options">
+          <button id="toggle-fx" type="button" class="active">RETRO FX: ON</button>
+          <button id="toggle-motion" type="button" class="active">IDLE: ON</button>
+        </div>
+      </footer>
+    </main>
+
+    <div id="loading" role="status"><span id="loading-text">ACCESSING ARCHIVE …</span></div>
+
+    <script type="module" src="/src/archive/main.ts"></script>
+  </body>
+</html>
