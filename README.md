@@ -5,17 +5,48 @@
 # Archive of Unfinished Things
 
 > **Recovered, not repaired.**  
-> **A place for things you almost made.**
->
-> Kiroween 2026 · **Costume Contest**  
-> **Live App:** <https://silicon-dreams.comandu.tech/> (fallback: <https://silicon-dreams-six.vercel.app/>)  
-> **Direct Dossier:** `https://silicon-dreams.comandu.tech/?repo=owner/name` · **Repository:** <https://github.com/PA-Analytics/silicon-dreams-archive>
+> **A place for things you almost made.**  
+> Kiroween 2026 · **Costume Contest**
+
+**Live Demo (WebGPU 3D):** <https://silicon-dreams.comandu.tech/> *(Vercel fallback: <https://silicon-dreams-six.vercel.app/>)*  
+**Quick Dossier (Zero-GPU / Direct Access):** <https://silicon-dreams.comandu.tech/?repo=sindresorhus/slugify> *(any public repo via `?repo=owner/name`)*  
+**Public Repository:** <https://github.com/PA-Analytics/silicon-dreams-archive>
+
+![Silicon Dreams floating island with GardenOS desk, rainbow, and tower doorway](./docs/images/island-hero.png)
 
 Abandoned repositories rarely die because the code was bad. They die because **re-entry hurts**: months later you forget which module sits at the center, how the project was meant to start, and which unfinished `TODO` or stub stopped the work.
 
 **Silicon Dreams** turns any forgotten project—a public GitHub repository, a local folder read strictly inside your browser, or one of three bundled repository snapshots—into an interactive 1997 WebGPU/Three.js terminal and floating-island archive, then exports a concrete **Kiro Revival Pack** (`requirements.md` in EARS format, `design.md`, `tasks.md`, and a disabled-by-default `v1` hook) so you can decide whether to resume, archive, or leave the work open.
 
 Silicon Dreams **never repairs repositories automatically** and **never fabricates memories**. It recovers observable traces, labels interpretations as unconfirmed hypotheses, and hands the investigation to you and Kiro.
+
+### Demo Video
+
+> **YouTube Demo & Thumbnail:** *In final production — link and thumbnail will be added here upon render completion.*
+
+---
+
+## Try It in 90 Seconds
+
+1. **Open the live app:** Visit <https://silicon-dreams.comandu.tech/> (no account required; if your environment lacks WebGPU, press **`Tab`** or open [**Quick Dossier**](https://silicon-dreams.comandu.tech/?repo=sindresorhus/slugify) immediately).
+2. **Connect `BOUNDARY`:** On the cabin Login CRT, select the **`BOUNDARY`** preset (`909` files, `40` sampled modules, `97` import edges) and choose **Connect**.
+3. **Follow the trace to the island:** Walk past **Vera** in the Reception corridor onto the floating island, inspect the **Trace Loupe** at the CRT desk (`src/main.py:294` — `# TODO: Implement report generation`), and flip **Channel B** on the television (`R` toggles tracks for your Kiro spec).
+4. **File a verdict & export:** When night falls and **Archive Seraph** appears, meet Vera at the lit tower tunnel, choose **Restore in Kiro**, and download the **Kiro Revival Pack**—ready to drop into `.kiro/specs/revive-<slug>/`.
+
+---
+
+## How Kiro Built Silicon Dreams
+
+Silicon Dreams was built, governed, and verified using Kiro CLI, steering rules, EARS specs, a read-only auditor agent, and automated tests (`134` passing):
+
+- **Trace Loupe & Workstation Modules (`sess_1d531978`):** In recorded Kiro CLI session `sess_1d531978-a0ee-4077-b5d1-e4e864d4bfad`, Kiro authored the island workstation's Trace Loupe, Channel B, and Closing Record flows across `holo-layout.ts`, `hologram-desk.ts`, `crt-canvas.ts`, and `finale.ts`. Independent SHA-256 checks in [`docs/KIRO_DEVELOPMENT_EVIDENCE.md`](./docs/KIRO_DEVELOPMENT_EVIDENCE.md) match the shipped files byte for byte.
+- **Steering & EARS Specifications:** [`.kiro/steering/silicon-dreams-v12.md`](./.kiro/steering/silicon-dreams-v12.md) and [`.kiro/specs/revival-dossier/`](./.kiro/specs/revival-dossier/) enforce Observed vs. Hypothesis vs. Creator Note boundaries, fixed Three.js day/night light rigs, zero-GPU Direct Dossier priority, honest `localStorage` error reporting, and shell-inert exports.
+- **Custom Auditor & Read-Only Kiro CLI 3.8.0 Session:** [`.kiro/agents/revival-auditor.json`](./.kiro/agents/revival-auditor.json) audits epistemic honesty, and a recorded read-only `kiro-cli` 3.8.0 run (`--trust-tools=fs_read,grep,glob`) opened an exported `BOUNDARY` Revival Pack, accurately summarized `src/main.py:294`, noted that it had not opened `src/main.py` itself, and left exported hooks disabled.
+- **Configured Hooks vs. Executed Hooks:**
+  - *Configured in repository:* [`.kiro/hooks/gardenos-regression.json`](./.kiro/hooks/gardenos-regression.json) defines two official Kiro `v1` hooks—`PostTaskExec` (`npm test`) and `PostFileSave` (`npx tsc --noEmit` on `src/gardenos/*.ts`). Every exported Revival Pack also generates `revival-check.json` (`PostTaskExec`, **`enabled: false`** by default).
+  - *Actually executed during development and release:* During release engineering, an invalid earlier `PostTaskExecution` trigger name was corrected to `PostTaskExec`. The recorded Kiro CLI 3.8.0 sessions ran in read-only mode (`--trust-tools=fs_read,grep,glob`) without triggering hooks automatically, so the **`134` passing tests** (`npm test`) and clean TypeScript/Vite build (`npm run build`) were executed and verified directly from the shell rather than claimed as automatic hook runs.
+
+![Kiro development session Trace Loupe SHA256 verification](./docs/images/kiro-session-evidence.png)
 
 ---
 
@@ -88,20 +119,6 @@ When you export from the Claim Ticket or Closing Record, Silicon Dreams generate
 
 ---
 
-## How Kiro Contributed to Building Silicon Dreams
-
-Every `.kiro/` artifact used to build and govern Silicon Dreams ships in this repository:
-
-- **Steering ([`.kiro/steering/silicon-dreams-v12.md`](./.kiro/steering/silicon-dreams-v12.md)):** Standing rules enforcing Observed vs. Hypothesis vs. Creator Note separation, fixed Three.js day/night light rigs, non-blocking Direct Dossier access, honest `localStorage` failure reporting, and safe Markdown/hook escaping.
-- **Spec-Driven Development ([`.kiro/specs/revival-dossier/`](./.kiro/specs/revival-dossier/)):** EARS requirements, architecture design, and implementation tasks governing ingestion, graph fidelity, and Revival Pack generation.
-- **Agent Hooks ([`.kiro/hooks/gardenos-regression.json`](./.kiro/hooks/gardenos-regression.json)):** Kiro `v1` hooks running `npm test` on `PostTaskExec` and `npx tsc --noEmit` on `PostFileSave`.
-- **Custom Agent ([`.kiro/agents/revival-auditor.json`](./.kiro/agents/revival-auditor.json)):** Read-only auditor verifying epistemic honesty and zero-GPU compliance.
-- **Verified Kiro CLI Evidence ([`docs/KIRO_DEVELOPMENT_EVIDENCE.md`](./docs/KIRO_DEVELOPMENT_EVIDENCE.md)):** Includes SHA-256 verification of the Trace Loupe modules (`holo-layout.ts`, `hologram-desk.ts`, `crt-canvas.ts`, `finale.ts`) from Kiro session `sess_1d531978` and a real read-only Kiro CLI 3.8.0 inspection of an exported `BOUNDARY` Revival Pack.
-
-![Kiro development session Trace Loupe SHA256 verification](./docs/images/kiro-session-evidence.png)
-
----
-
 ## Architecture Overview
 
 ```text
@@ -143,11 +160,11 @@ Open `http://localhost:5186/` (serves GardenOS directly) or jump straight to a p
 http://localhost:5186/?repo=owner/name
 ```
 
-### Tests & Production Build
+### Verification (`134` Passing Tests & Production Build)
 
 ```bash
-npm test
-npm run build
+npm test      # Runs 134 unit & integration tests (last verified: 134/134 pass)
+npm run build # Runs tsc --noEmit && vite build
 npm run preview
 ```
 
@@ -159,6 +176,17 @@ npm run preview
 - **Unauthenticated GitHub API limits:** Public GitHub scans from the browser are subject to GitHub's unauthenticated rate limit (`60` requests/hour per IP) and sample up to `4` manifests and `10` ranked source files per repository.
 - **Private repositories:** Private repositories cannot be read without authentication; use **Local Folder** mode in the Claim Ticket or Login CRT to inspect private codebases strictly in-browser without uploading anything.
 - **WebGPU fallback:** Environments without WebGPU support fall back gracefully to the pre-3D Direct Dossier (`bootFallback` / `Quick Dossier`), preserving full repository ingestion and Kiro Revival Pack export.
+
+---
+
+## Pre-Existing Work & Asset Disclosure
+
+For transparency during Kiroween judging, this repository distinguishes pre-existing foundations from work built for the submission:
+
+- **Pre-existing 3D Assets & Core Shader Utilities:** The `.glb` environment and character models in `public/models/` (`clouds-v1.glb`, `gardenos-v03.glb`, `night-extras-v1.glb`, `reception-v01.glb`, `silicon-dreams-v1.glb`, `characters/ArchiveSeraph.glb`, `characters/TelephoneOperator.glb`, `characters/Witness.glb`) and core WebGPU/TSL shader helpers (`src/shaders/materials.ts`, `src/shaders/noise.ts`, `src/shaders/sky.ts`) originated in earlier Silicon Dreams prototypes.
+- **Pre-existing Bundled Repository Snapshots:** The `BOUNDARY` (`Trading Lab`, `909` files) and `TRAZO` (`quest-map-prototype`, `1,406` files, `public/demos/trazo/*`) static `SNAPSHOT` fixtures in `src/gardenos/presets.ts` were extracted read-only from prior repositories strictly for offline demonstration (`Sentinel [DEMO]` is synthetic).
+- **Third-Party Open-Source Dependencies & Fonts:** `three`, `@types/three`, Google Draco (`public/draco/*`), `vite`, `typescript`, `Schibsted Grotesk`, and `Fragment Mono` (`public/fonts/`) are third-party open-source assets itemized in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+- **Built for This Submission:** The GardenOS browser ingestion & secret-excluding scanner, JS/TS/Py/Go/Rust local import graph, Observed vs. Hypothesis epistemic model, Trace Loupe, Channel B, Claim Ticket, Closing Record, zero-GPU Direct Dossier, Kiro Revival Pack exporter with secret redaction and shell-inert hooks, `.kiro/` specs/steering/hooks/auditor, and the `134`-test suite.
 
 ---
 
