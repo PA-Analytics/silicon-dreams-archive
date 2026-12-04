@@ -29,10 +29,9 @@ export default defineConfig({
     target: 'esnext',
     rollupOptions: {
       input: {
-        main: resolve(rootDir, 'index.html'),
+        gardenos: resolve(rootDir, 'gardenos.html'),
         character: resolve(rootDir, 'character.html'),
         archive: resolve(rootDir, 'archive.html'),
-        gardenos: resolve(rootDir, 'gardenos.html'),
       },
       output: {
         manualChunks: {
